@@ -1,0 +1,662 @@
+ white;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .story-header {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .story-body {
+            padding: 20px;
+        }
+        
+        .story-content {
+            max-height: 200px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+        
+        .meta-info {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+        
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1>Life Tale Club - Admin Panel</h1>
+                <p>Manage and monitor user stories</p>
+            </div>
+            <a href="?logout=1" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-number"><?php echo count($stories); ?></div>
+            <div>Total Stories</div>
+stat-card">
+            <div class="stat-number"><?php echo date('Y-m-d'); ?></div>
+            <div>Today's Date</div>
+        </div>
+           </div>
+                        <small><?php echo $story['server_timestamp']; ?></small>
+                    </div>
+                    
+                    <div class="story-body">
+                        <h3><?php echo htmlspecialchars($story['title']); ?></h3>
+                        
+          </div>
+                        
+                        <div class="meta-info">
+                            <strong>Submitted by:</strong> <?php echo htmlspecialchars($story['name']); ?><br>
+                            <?php if (!empty($story['email'])): ?>
+                                <strong>Email:</strong> <?php echo htmlspecialchars($story['email']); ?><br>
+                            <?php endif; ?>
+                            <strong>Date:</strong> <?php echo $story['server_timestamp']; ?><br>
+                            <strong>IP Address:</strong> <?php echo $story['ip_address']; ?><br>
+                            <strong>User Agent:</strong> <?php echo substr($story['user_agent'], 0, 100) . '...'; ?>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </div>
+</body>
+</html>
+
+---
+
+<!-- Updated index.html with server integration -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Tale Club - Share Your Life Story</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .nav-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn.active {
+            background: rgba(255,255,255,0.4);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            display: none;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.9);
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+            background: white;
+        }
+
+        .story-textarea {
+            height: 300px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        .name-email-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .author-info h3 {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .story-meta {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .story-number {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .story-content {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #444;
+            white-space: pre-wrap;
+        }
+
+        .no-stories {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .no-stories h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #888;
+        }
+
+        .no-stories p {
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .message {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .stats {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .stats-number {
+            font-size: 2em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .name-email-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .logo {
+                font-size: 2.5em;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            .story-header {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">Life Tale Club</h1>
+            <p class="tagline">"Every life has a story worth sharing"</p>
+        </header>
+
+        <div class="stats" id="statsBar">
+            <span class="stats-number" id="storyCount">Loading...</span>
+            <span>Stories Shared</span>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('write')">✍️ Write Your Story</button>
+            <button class="nav-btn" onclick="showSection('read')">📚 Read Stories</button>
+        </div>
+
+        <!-- Write Story Section -->
+        <div id="write" class="section active">
+            <h2>Share Your Life Tale</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px; font-size: 1.1em;">
+                Your story matters. Write it here for others to be inspired by your journey.
+            </p>
+            
+            <div id="writeMessage" class="message"></div>
+            
+            <form id="storyForm">
+                <div class="name-email-row">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email (optional)</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Story Title *</label>
+                    <input type="text" id="title" name="title" placeholder="Give your life story a meaningful title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="story">Your Life Story *</label>
+                    <textarea 
+                        id="story" 
+                        name="story" 
+                        class="story-textarea" 
+                        placeholder="Tell us your story... Share your journey, challenges, triumphs, dreams, and wisdom. Write as much or as little as you want - there's no limit to how much you can share."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    🌟 Share My Life Tale
+                </button>
+            </form>
+        </div>
+
+        <!-- Read Stories Section -->
+        <div id="read" class="section">
+            <h2>Life Tales Collection</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px; font-size: 1.1em;">
+                Discover the incredible journeys of our community members.
+            </p>
+            
+            <div id="storiesContainer">
+                <div class="loading">Loading stories...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let stories = [];
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // If showing read section, load stories
+            if (sectionId === 'read') {
+                loadStories();
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('storyCount').textContent = stories.length;
+        }
+
+        async function loadStories() {
+            try {
+                const response = await fetch('get_stories.php');
+                const result = await response.json();
+                
+                if (result.success) {
+                    stories = result.stories;
+                    displayStories();
+                    updateStats();
+                } else {
+                    throw new Error('Failed to load stories');
+                }
+            } catch (error) {
+                console.error('Error loading stories:', error);
+                document.getElementById('storiesContainer').innerHTML = `
+                    <div class="no-stories">
+                        <h3>Error loading stories</h3>
+                        <p>Please try refreshing the page.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function displayStories() {
+            const container = document.getElementById('storiesContainer');
+            
+            if (stories.length === 0) {
+                container.innerHTML = `
+                    <div class="no-stories">
+                        <h3>No stories yet!</h3>
+                        <p>Be the first brave soul to share your life tale with our community.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = stories.map(story => `
+                <div class="story-card">
+                    <div class="story-header">
+                        <div class="author-info">
+                            <h3>${story.name}</h3>
+                            <div class="story-meta">
+                                <strong>"${story.title}"</strong>
+                                <br>
+                                <small>Shared on ${story.date || new Date(story.server_timestamp).toLocaleDateString()}</small>
+                                ${story.email ? `<br><small>Contact: ${story.email}</small>` : ''}
+                            </div>
+                        </div>
+                        <div class="story-number">
+                            Tale #${story.number}
+                        </div>
+                    </div>
+                    
+                    <div class="story-content">${story.story}</div>
+                </div>
+            `).join('');
+        }
+
+        function showMessage(text, type, section = 'write') {
+            const messageDiv = document.getElementById(section + 'Message');
+            if (messageDiv) {
+                messageDiv.textContent = text;
+                messageDiv.className = 'message ' + type;
+                messageDiv.style.display = 'block';
+                
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('storyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.textContent;
+            
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.textContent = '🌟 Saving Your Story...';
+            
+            const formData = new FormData(this);
+            const story = {
+                name: formData.get('name').trim(),
+                email: formData.get('email').trim(),
+                title: formData.get('title').trim(),
+                story: formData.get('story').trim(),
+                date: new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                }),
+                time: new Date().toLocaleTimeString('en-US', { 
+                    hour: '2-digit', 
+                    minute: '2-digit'
+                })
+            };
+            
+            try {
+                const response = await fetch('save_story.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(story)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Reset form
+                    this.reset();
+                    
+                    // Show success message
+                    showMessage(`🎉 Thank you for sharing Tale #${result.story_number}! Your story has been added to our collection.`, 'success');
+                    
+                    // Update stats
+                    document.getElementById('storyCount').textContent = result.total_stories;
+                    
+                    // Auto-switch to read section after 2 seconds
+                    setTimeout(() => {
+                        showSection('read');
+                        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                        document.querySelectorAll('.nav-btn')[1].classList.add('active');
+                    }, 2000);
+                } else {
+                    showMessage('Error: ' + result.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error submitting story:', error);
+                showMessage('Error submitting story. Please check your connection and try again.', 'error');
+            } finally {
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        });
+
+        // Load stories count on page load
+        loadStories();
+    </script>
+</body>
+</html>

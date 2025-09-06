@@ -1,0 +1,20 @@
+# Config files with sensitive data
+config.php
+database.php
+.env
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+error_log
+
+# Cache and temporary files
+cache/
+tmp/
+temp/
+
+# Upload directories (if they contain user uploads)
+uploads/
