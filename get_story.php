@@ -1,37 +1,29 @@
-?php
-// get_stories.php - Retrieve all life stories
-
+<?php
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 
-$storiesFile = 'lifetale_stories.json';
+// Database connection
+$host = 'localhost';
+$db = 'lifetale_db';
+$user = 'lifetale_user';
+$pass = 'Dilare601$';
 
-if (!file_exists($storiesFile)) {
-    echo json_encode([
-        'success' => true,
-        'stories' => [],
-        'total' => 0
-    ]);
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$db", $user, $pass);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch(PDOException $e) {
+    echo json_encode(['success' => false, 'error' => 'Database connection failed']);
     exit;
 }
 
-$stories = file_get_contents($storiesFile);
-$data = json_decode($stories, true) ?: [];
-
-// Remove sensitive server data before sending to client
-$cleanedStories = array_map(function($story) {
-    unset($story['ip_address']);
-    unset($story['user_agent']);
-    return $story;
-}, $data);
+// Get all stories from database
+$sql = "SELECT id, name, story, created_at FROM stories ORDER BY created_at DESC";
+$stmt = $pdo->query($sql);
+$stories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 echo json_encode([
     'success' => true,
-    'stories' => $cleanedStories,
-    'total' => count($cleanedStories)
+    'stories' => $stories,
+    'total' => count($stories)
 ]);
 ?>
-
----
-
-<?php
